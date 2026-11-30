@@ -10499,6 +10499,7 @@ MonoBehaviour:
   comboA: {fileID: 8300000, guid: 850605719b1c0fa49a2f19b257c43c07, type: 3}
   comboB: {fileID: 8300000, guid: f792d38dbaa0233468214ea9e0579b36, type: 3}
   comboC: {fileID: 8300000, guid: df732f109c511f7488d94da3b53463cc, type: 3}
+  player_xiu: {fileID: 8300000, guid: f61f8a5c4fa48a0469478e3d9b0b30a2, type: 3}
   time: 0.15
 --- !u!1 &2132027698
 GameObject:

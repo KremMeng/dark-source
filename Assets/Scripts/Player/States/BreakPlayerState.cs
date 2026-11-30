@@ -2,6 +2,7 @@ using UnityEngine;
 [AddComponentMenu("Asset/Player/States/Break Player State")]
 public class BreakPlayerState : PlayerState{
     protected override void OnEnter(Player player){
+        player.playerEvents.OnBreak?.Invoke();
         // 注册Break动画完成回调
         player.OnBreakFinish(() => {
             //播放完切idle,速度强制切0
@@ -23,6 +24,7 @@ public class BreakPlayerState : PlayerState{
         player.Gravity();
         player.Decelerate();
         player.Fall();
+        player.SnapToGround();
     }   
 
     public override void OnContact(Player player, Collider other){

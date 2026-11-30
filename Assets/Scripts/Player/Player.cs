@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ public class Player : Entity<Player> {
     public bool roll { get; protected set; }
     public bool jab { get; protected set; }
     public bool beInBattle { get; protected set; } = false;//是否处于战斗中
+    public float m_holdTime { get; set; }
     
     //Combo攻击相关变量
     public float attackPassingTime; //上次攻击后流逝的时间，每个子攻击状态独立计算
@@ -184,7 +186,16 @@ public class Player : Entity<Player> {
             states.Change<JumpPlayerState>();
         }
     }
-
+    /// <summary>
+    /// 急停：只能用于奔跑，不可用于其它状态
+    /// </summary>
+    public virtual void Break(){
+        var inputDir = inputs.GetMovementCSDirction();
+        if (inputDir.sqrMagnitude == 0) {
+            states.Change<BreakPlayerState>();
+        }
+        
+    }
     /// <summary>
     /// 攻击判定
     /// </summary>
@@ -254,7 +265,19 @@ public class Player : Entity<Player> {
         }
     }
 
-   
+    /// <summary>
+    /// 纵向跳跃时长
+    /// </summary>
+    /// <returns></returns>
+    public virtual float holdJumpTimer(){
+        if (inputs.JumpIsPresssing()) {
+            m_holdTime = 5 + Time.deltaTime*100;
+            Debug.Log(m_holdTime);
+            return m_holdTime;
+        }
+        m_holdTime = 0;
+        return m_holdTime;
+    }
     /// <summary>
     /// roll结束检测
     /// </summary>

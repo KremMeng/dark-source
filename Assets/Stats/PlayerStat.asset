@@ -16,15 +16,15 @@ MonoBehaviour:
   snapForce: 0
   slideForce: 10
   rotationSpeed: 970
-  gravity: 32
-  fallGravity: 64
+  gravity: 20
+  fallGravity: 50
   gravityMaxSpeed: 15
   applySlopeFactor: 1
   acceleration: 2
   airAcceleration: 5
   deceleration: 50
-  groundFriction: 40
-  slopeFriction: 28
+  groundFriction: 80
+  slopeFriction: 40
   maxSpeed: 2
   turningDrag: 120
   brakeThreshold: -0.8
@@ -36,6 +36,6 @@ MonoBehaviour:
   rollVelocity: 3.5
   multiJumps: 2
   coyotoJumpThreshold: 0.2
-  maxJumpHeight: 10
-  minJumpHeight: 7
-  jumpForce: 5
+  maxJumpHeight: 1
+  minJumpHeight: 0.6
+  jumpForce: 1

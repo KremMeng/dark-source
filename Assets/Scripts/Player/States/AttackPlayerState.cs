@@ -8,7 +8,7 @@ using UnityEngine;
         }
        
         protected override void OnStep(Player player){
-            
+            player.SnapToGround();
         }
         protected override void OnExit(Player player){
             

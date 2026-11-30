@@ -4,8 +4,10 @@ using UnityEngine.Events;
 public class PlayerEvents : EntityEvents {
 
     public UnityEvent OnJump;
+    public UnityEvent OnJumpUp;
     public UnityEvent OnJab;
     public UnityEvent OnRoll;
+    public UnityEvent OnBreak;
     
     public UnityEvent OnComboA;
     public UnityEvent OnComboB;

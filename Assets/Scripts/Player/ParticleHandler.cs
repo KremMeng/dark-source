@@ -45,7 +45,6 @@ public class ParticleHandler : MonoBehaviour {
     /// 协程生成刀光等技能特效对象物体
     /// </summary>
     protected virtual void CreateGO(SkillEffectObject effectObject){
-        Debug.Log("创建刀光");
         //如果有刀光go和prefab，就延迟生成
         if (effectObject != null && effectObject.prefab != null) {
             //var routine = InitializeGO(effectObject);

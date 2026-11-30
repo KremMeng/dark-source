@@ -8,6 +8,8 @@ public class PlayerAudio : MonoBehaviour {
     public AudioClip comboA;
     public AudioClip comboB;
     public AudioClip comboC;
+    [Header("Maid Player")] 
+    public AudioClip player_xiu;
     [Header("Delayed time")]
     [SerializeField] protected float time = 0.15f;
 
@@ -37,6 +39,7 @@ public class PlayerAudio : MonoBehaviour {
         m_player.playerEvents.OnComboA.AddListener(() =>Play(comboA,time) );
         m_player.playerEvents.OnComboB.AddListener(() =>Play(comboB,time) );
         m_player.playerEvents.OnComboC.AddListener(() =>Play(comboC) );
+        m_player.playerEvents.OnJumpUp.AddListener(()=>Play(player_xiu));
     }
     /// <summary>
     /// 延迟音效播放

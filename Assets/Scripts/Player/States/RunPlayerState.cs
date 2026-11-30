@@ -35,7 +35,7 @@ public class RunPlayerState : PlayerState {
         if (player.inputs.RunOnReleased()) {
             if (inputDirection.sqrMagnitude != 0) {
                 player.states.Change<WalkPlayerState>();
-            }else if (inputDirection.sqrMagnitude <= 0) {
+            }else if (inputDirection.sqrMagnitude == 0) {
                 player.Decelerate();
                 player.states.Change<BreakPlayerState>();
             }

@@ -24,7 +24,10 @@ public class RollPlayerState : PlayerState {
         });
         
     }
-
+    protected override void OnStep(Player player){
+        // 不需要在OnStep中每帧检测，已经通过OnEnter中的回调处理
+        player.SnapToGround();
+    }
 
     protected override void OnExit(Player player){
         player.IsFrozeVelocity(false);                
@@ -32,9 +35,7 @@ public class RollPlayerState : PlayerState {
         player.horizontalVelocity = new Vector3(0.1f,0.1f,0.1f); //为了避免转向后依旧收到roll冲量的影响导致倒着走的惯性
     } 
 
-    protected override void OnStep(Player player){
-        // 不需要在OnStep中每帧检测，已经通过OnEnter中的回调处理
-    }
+ 
 
     public override void OnContact(Player player, Collider other){
         
