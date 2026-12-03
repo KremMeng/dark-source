@@ -183,6 +183,15 @@ public class PlayerAnimator : MonoBehaviour {
      
         anim.SetInteger(m_comboHash,player.comboCount); //记录当前是第几连击
     }
+    // /// <summary>
+    // /// 调节Avatar Mask在不同状态的权重
+    // /// </summary>
+    // public virtual void MaskLayerChanger(){
+    //     //ComboA普攻
+    //     if (player.states.curIndex == 8) {
+    //         anim.SetLayerWeight(1,1.0f);//attack layer index=1
+    //     }
+    // }
     /// <summary>
     /// 当前roll动画播放完毕,切换到目标状态
     /// </summary>

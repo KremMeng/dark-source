@@ -19,15 +19,18 @@ MonoBehaviour:
     rotation: {x: 43, y: -36, z: -140}
     scale: 0.35
     delayedTime: 0.6
+    destoryTime: 1
   - skillName: ComboB
     prefab: {fileID: 7900501643892759158, guid: 4203c09dde264b74fa9c2d95f8128eb6, type: 3}
-    position: {x: 0, y: 0.45, z: 0.124}
+    position: {x: 0, y: 0.57, z: 0}
     rotation: {x: -0.08, y: -155, z: -0.74}
     scale: 0.4
     delayedTime: 0.65
+    destoryTime: 1
   - skillName: ComboC
     prefab: {fileID: 7900501643892759158, guid: c0474ecf46ee61d44826da9c3771e4a7, type: 3}
-    position: {x: 0, y: 0.45, z: 0.124}
+    position: {x: 0, y: 0.45, z: 0}
     rotation: {x: 44, y: 167.1, z: 82}
-    scale: 0.4
+    scale: 0.55
     delayedTime: 2
+    destoryTime: 2.5

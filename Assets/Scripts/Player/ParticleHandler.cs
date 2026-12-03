@@ -23,7 +23,7 @@ public class ParticleHandler : MonoBehaviour {
 
     protected virtual void InitializeCallbacks(){
         //var effectObj = stat.current.effectObjectData;
-        m_player.playerEvents.OnComboA.AddListener(() =>CreateGO(stat.current.slashDatas[0]) );
+        m_player.playerEvents.OnComboA.AddListener(() => CreateGO(stat.current.slashDatas[0]));
         m_player.playerEvents.OnComboB.AddListener(() =>CreateGO(stat.current.slashDatas[1]) );
         m_player.playerEvents.OnComboC.AddListener(() =>CreateGO(stat.current.slashDatas[2]) );
     }
@@ -64,8 +64,9 @@ public class ParticleHandler : MonoBehaviour {
         swordSlash.transform.position = m_player.transform.position + effectObject.position;
         swordSlash.transform.eulerAngles = m_player.transform.eulerAngles + effectObject.rotation;
         swordSlash.transform.localScale = effectObject.prefab.transform.localScale * effectObject.scale;
+        Destroy(swordSlash,effectObject.destoryTime);//实例化后直接延迟销毁，而不是销毁effectObjet.prefab
     }
-    
+
     /// <summary>
     /// 根据anim param参数判断n段攻击，播放粒子特效，难以控制位置缩放等故舍弃
     /// </summary>

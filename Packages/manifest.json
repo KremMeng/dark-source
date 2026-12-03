@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "cn.tuanjie.codely.bridge": "1.0.80",
+    "cn.tuanjie.codely.bridge": "1.0.94",
     "com.unity.addressables": "1.19.19",
     "com.unity.animation.rigging": "1.1.1",
     "com.unity.burst": "1.8.26",

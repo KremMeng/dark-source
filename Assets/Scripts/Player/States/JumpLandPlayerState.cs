@@ -2,9 +2,20 @@ using UnityEngine;
 public class JumpLandPlayerState : PlayerState {
     protected override void OnEnter(Player player){
         player.InputEnabled = false;
+        //水平方向：输入方向给力
+        var force = player.inputs.GetMovementDirction();
+        player.horizontalVelocity += force * player.stat.current.jumpForce;
         player.OnJumpLandFinish(() => {
             // 播放完jab动画后切换到Idle状态
-            player.states.Change<IdlePlayerState>();
+            if (player.horizontalVelocity.magnitude < 2.0f) {
+                player.states.Change<WalkPlayerState>();
+            }
+            else if (player.horizontalVelocity.magnitude >= 2.0f){
+                player.states.Change<RunPlayerState>();
+            }
+            else if (player.horizontalVelocity.sqrMagnitude == 0) {
+                player.states.Change<IdlePlayerState>();
+            }
         });           
     }
 
@@ -14,6 +25,8 @@ public class JumpLandPlayerState : PlayerState {
 
     protected override void OnStep(Player player){
         player.Gravity();
+        player.SnapToGround();
+        player.Decelerate();
     }
 
     public override void OnContact(Player player, Collider other){

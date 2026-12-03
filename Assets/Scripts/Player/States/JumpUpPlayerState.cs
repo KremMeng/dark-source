@@ -6,6 +6,7 @@ using UnityEngine;
 public class JumpUpPlayerState : PlayerState{
     protected override void OnEnter(Player player){
         player.InputEnabled = false;
+        player.IsFrozeVelocity(true);
         //水平方向：输入方向给力
         var force = player.inputs.GetMovementDirction();
         player.horizontalVelocity += force * player.stat.current.jumpForce;
@@ -37,7 +38,8 @@ public class JumpUpPlayerState : PlayerState{
     }
     
     protected override void OnExit(Player player){
-        if(player.isGrounded) player.horizontalVelocity = Vector3.zero;
+        
+        player.IsFrozeVelocity(false);
     }
 
 

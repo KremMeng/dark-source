@@ -9254,15 +9254,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 133751273}
   cameraTarget: {fileID: 1806561756}
-  cameraDistance: 4
-  cameraHeight: 1.4
+  cameraDistance: 2.5
+  cameraHeight: 1
   inverseVerticalCamView: 0
   mouseMulti: 1
   cameraOffsetTime: 0.1
-  zoomVelocity: 10
-  horizonCamSpeed: 20
-  verticalCamSpeed: 50
-  horizonSpeedMulti: 3
+  zoomVelocity: 1
+  horizonCamSpeed: 5
+  verticalCamSpeed: 10
+  horizonSpeedMulti: 1
   verticalSpeedMulti: 1
   minPitchAngle: -30
   maxPitchAngle: 250

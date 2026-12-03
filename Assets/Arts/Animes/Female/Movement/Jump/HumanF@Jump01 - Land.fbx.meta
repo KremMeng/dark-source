@@ -1,7 +1,7 @@
 fileFormatVersion: 2
 guid: 1dce3ce39fd4c0f4d9d2dbd5929a328c
 ModelImporter:
-  serializedVersion: 22200
+  serializedVersion: 21300
   internalIDToNameTable: []
   externalObjects: {}
   materials:
@@ -37,7 +37,7 @@ ModelImporter:
       takeName: Untitled
       internalID: 3094330708855449807
       firstFrame: 0
-      lastFrame: 18
+      lastFrame: 15.2
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -185,7 +185,6 @@ ModelImporter:
     addColliders: 0
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
-    importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1
     importCameras: 1
@@ -952,7 +951,6 @@ ModelImporter:
   humanoidOversampling: 1
   avatarSetup: 2
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
-  importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
   additionalBone: 0
   userData: 
