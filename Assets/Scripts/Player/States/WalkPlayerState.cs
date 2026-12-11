@@ -26,6 +26,7 @@ public class WalkPlayerState : PlayerState {
         player.Roll();
         player.Attack();
         player.JumpUp();
+        //player.Friction();
         //检测相机空间下的玩家输入
         var inputDirection = player.inputs.GetMovementCSDirction();
         player.Accelerate(inputDirection);

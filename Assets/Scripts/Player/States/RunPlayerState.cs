@@ -23,6 +23,7 @@ public class RunPlayerState : PlayerState {
         player.Fall();
         player.Attack();
         player.JumpUp();
+        //player.Friction();
         var inputDirection = player.inputs.GetMovementCSDirction();
         if (inputDirection.sqrMagnitude > 0) {
             player.Accelerate(inputDirection);  

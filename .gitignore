@@ -1,4 +1,4 @@
-# This .gitignore file should be placed at the root of your Unity project directory
+  # This .gitignore file should be placed at the root of your Unity project directory
 #
 # Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
 #
@@ -13,6 +13,7 @@
 /Assets/Models/RPGMonsterBundlePBR/
 /Assets/HovlStudio
 /Assets/Audios
+/Assets/Plugins
 /.codely-cli
 *.log
 

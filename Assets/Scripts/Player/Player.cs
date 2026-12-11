@@ -102,7 +102,7 @@ public class Player : Entity<Player> {
     /// 减速--摩擦力区分
     /// </summary>
     public virtual void Friction(){
-        if (OnSlope()) {
+        if (IsOnSlope()) {
             Decelerate(stat.current.slopeFriction);
         }
         else {

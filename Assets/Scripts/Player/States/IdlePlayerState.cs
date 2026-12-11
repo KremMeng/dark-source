@@ -16,7 +16,7 @@ public class IdlePlayerState : PlayerState {
         player.Run();
         player.JumpUp();
         player.Roll();
-        player.Friction();
+        //player.Friction();
         player.Attack();
         
         var inputDirection = player.inputs.GetMovementDirction();

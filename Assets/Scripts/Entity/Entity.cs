@@ -27,7 +27,13 @@ public abstract class EntityBase : MonoBehaviour {
     /// <summary>
     /// 检测是否在斜坡上，斜坡和平地的摩擦力不同
     /// </summary>
-    public virtual bool OnSlope(){
+    public virtual bool IsOnSlope(){
+        RaycastHit hit;
+        if (Physics.Raycast(transform.position, Vector3.down, out hit)) {
+            if (hit.normal != Vector3.up) {
+                return true;
+            }
+        }
         return false;
     }
     
