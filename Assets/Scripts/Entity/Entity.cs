@@ -4,7 +4,7 @@ public abstract class EntityBase : MonoBehaviour {
 
     public EntityEvents entityEvents; 
     public Vector3 unsizedPos => transform.position;
-    public float m_groundOffset = 0.1f;
+    public float m_groundOffset = 0.05f;
     [SerializeField] public bool isGrounded { get; protected set; }
     public bool InputEnabled { get; set; }
     public float timeOfLastGrounded { get; protected set; }
@@ -239,14 +239,14 @@ public abstract class Entity<T> : EntityBase where T : Entity<T> {
             speed = Mathf.Max(speed, -gravityMaxSpeed);
             verticalVelocity = new Vector3(0, speed, 0);
          } 
-        else if (isGrounded) {
-             verticalVelocity = new Vector3(0, -1.0f, 0);
-         }
+        // else if (isGrounded) {
+        //      verticalVelocity = new Vector3(0, -1.0f, 0);
+        //  }
     }
     //角色动作控制--velocity位移
     protected virtual void HandleMovementController(){
         //位移==速度*时间 
-        if (cc.enabled && !freezeVelocity) {
+        if (cc.enabled ) {//&& !freezeVelocity
             cc.Move(velocity * Time.deltaTime);
         }
         else {

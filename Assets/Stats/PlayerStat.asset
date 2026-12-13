@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PlayerStat
   m_EditorClassIdentifier: 
   pushForce: 4
-  snapForce: 0
+  snapForce: 2
   slideForce: 10
   rotationSpeed: 200
   gravity: 20

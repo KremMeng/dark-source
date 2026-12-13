@@ -26,7 +26,9 @@ public class RollPlayerState : PlayerState {
     }
     protected override void OnStep(Player player){
         // 不需要在OnStep中每帧检测，已经通过OnEnter中的回调处理
+        player.Gravity();//用cc的话需要接入手写的重力
         player.SnapToGround();
+        
     }
 
     protected override void OnExit(Player player){
