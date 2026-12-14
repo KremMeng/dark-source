@@ -34,7 +34,7 @@ public class RollPlayerState : PlayerState {
     protected override void OnExit(Player player){
         player.IsFrozeVelocity(false);                
         player.InputEnabled = true; // 确保退出时恢复输入
-        player.horizontalVelocity = new Vector3(0.1f,0.1f,0.1f); //为了避免转向后依旧收到roll冲量的影响导致倒着走的惯性
+        player.horizontalVelocity = new Vector3(0f,0f,0f); //为了避免转向后依旧收到roll冲量的影响导致倒着走的惯性
     } 
 
  
