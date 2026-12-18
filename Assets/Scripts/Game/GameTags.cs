@@ -9,6 +9,10 @@ public class GameTags {
     /// </summary>
     public static string Hazard = "Hazard";
     /// <summary>
+    /// 大于slopeLimit的斜坡
+    /// </summary>
+    public static string Slope = "slope";
+    /// <summary>
     /// 平台
     /// </summary>
     public static string Platform = "Platform";

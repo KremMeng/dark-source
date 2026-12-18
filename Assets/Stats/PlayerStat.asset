@@ -15,18 +15,18 @@ MonoBehaviour:
   pushForce: 4
   snapForce: 2
   slideForce: 10
-  rotationSpeed: 200
+  rotationSpeed: 300
   gravity: 20
   fallGravity: 60
   gravityMaxSpeed: 15
   applySlopeFactor: 1
-  acceleration: 3
+  acceleration: 8
   airAcceleration: 5
-  deceleration: 50
-  groundFriction: 40
-  slopeFriction: 40
+  deceleration: 40
+  groundFriction: 10
+  slopeFriction: 10
   maxSpeed: 2
-  turningDrag: 30
+  turningDrag: 5
   brakeThreshold: -0.8
   slopeUpwardForce: 25
   slopeDownwardForce: 28

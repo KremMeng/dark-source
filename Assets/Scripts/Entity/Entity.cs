@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class EntityBase : MonoBehaviour {
@@ -15,7 +16,7 @@ public abstract class EntityBase : MonoBehaviour {
     public float radius => cc.radius; //碰撞器的直径
     public Vector3 center => cc.center; //碰撞器相较于transform的local坐标偏移，为了包住角色在编辑器面板上设为（0，1，0）,OS,not WS
     public Vector3 position => transform.position + center; //加个center以防万一特殊情况需要改cc的中心，见上一条注释
-    //rigidbody
+    public float slopeLimit => cc.slopeLimit;//能爬上多少度的斜坡
     
     public float groundDip { get; protected set; }  //当前地面倾角
     public Vector3 groundNormal { get; protected set; }   //当前的地面法线
@@ -24,6 +25,14 @@ public abstract class EntityBase : MonoBehaviour {
 
     public Vector3 feetPos => position - transform.up * (height * 0.5f - cc.stepOffset); //stepOffset是台阶距离，也在面板上设置了
 
+    /// <summary>
+    /// hit类：包装获取hit点、地面坡度等
+    /// </summary>
+    public class SlopeHit {
+        public RaycastHit hit; 
+        public float degAngle; //地面坡度角度
+        public Vector3 slideDirection; //斜坡下滑方向,仅当超过slope limit时下滑
+    }
     /// <summary>
     /// 检测是否在斜坡上，斜坡和平地的摩擦力不同
     /// </summary>
@@ -35,6 +44,29 @@ public abstract class EntityBase : MonoBehaviour {
             }
         }
         return false;
+    }
+
+    /// <summary>
+    /// 检测slope的角度,返回带hit、角度的对象
+    /// </summary>
+    /// <returns></returns>
+    public virtual SlopeHit SlopeAngle(){
+        var castRid = cc.height * 0.5f;
+        RaycastHit hit;
+        if (IsOnSlope() && Physics.Raycast(transform.position, Vector3.down, out hit)) {
+            SlopeHit slopeHit = new SlopeHit();
+            var normal = hit.normal.normalized;
+            var up = transform.up.normalized;
+            var cosAngle = Mathf.Clamp(Vector3.Dot(normal, up),-1f,1f);
+            var radAngle = Mathf.Acos(cosAngle);
+            var dir1 = Vector3.Cross(hit.normal, Vector3.up);//横向向量
+            var dir2 = Vector3.Cross(dir1, hit.normal).normalized;//沿着斜坡向下向量
+            
+            slopeHit.degAngle = radAngle * Mathf.Rad2Deg;
+            slopeHit.slideDirection = dir2;
+            return slopeHit;
+        }
+        return null;
     }
     
     /// <summary>
@@ -132,6 +164,7 @@ public abstract class Entity<T> : EntityBase where T : Entity<T> {
         //设置一些基本参数
         cc.skinWidth = 0.005f;
         cc.minMoveDistance = 0;
+        cc.slopeLimit = 45.0f;
         originHeight = cc.height;
     }
     /// <summary>

@@ -12,6 +12,7 @@ public class FallPlayerState : PlayerState{
 
     protected override void OnStep(Player player){
         player.Gravity();
+        player.SlopeClimb();
         player.FaceDirectionSmooth(player.horizontalVelocity);
         player.AccelerateWithInputDir();
         
@@ -20,7 +21,8 @@ public class FallPlayerState : PlayerState{
             player.verticalVelocity = Vector3.zero;
             player.states.Change<RollPlayerState>();
         }
-        else if(player.isGrounded){// && player.verticalVelocity.sqrMagnitude < 0.25
+        //else if(player.isGrounded)
+        else{// && player.verticalVelocity.sqrMagnitude < 0.25
             player.states.Change<IdlePlayerState>();
         }
     }

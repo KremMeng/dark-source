@@ -1,1 +1,4 @@
-{}
+{
+  "autoEditMemory": true,
+  "model": "codely-core"
+}

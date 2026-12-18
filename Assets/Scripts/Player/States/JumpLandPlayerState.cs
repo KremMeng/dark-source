@@ -27,6 +27,8 @@ public class JumpLandPlayerState : PlayerState {
         player.Gravity();
         player.SnapToGround();
         player.Decelerate();
+        player.SlopeClimb();
+        
     }
 
     public override void OnContact(Player player, Collider other){
