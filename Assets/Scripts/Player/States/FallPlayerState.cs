@@ -12,7 +12,7 @@ public class FallPlayerState : PlayerState{
 
     protected override void OnStep(Player player){
         player.Gravity();
-        player.SlopeClimb();
+        //player.SlopeClimb();
         player.FaceDirectionSmooth(player.horizontalVelocity);
         player.AccelerateWithInputDir();
         

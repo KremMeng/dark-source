@@ -149,17 +149,17 @@ public class Player : Entity<Player> {
     public virtual void ResetJump() => jumpCounter = 0;
     
     /// <summary>
-    /// 爬不了的斜坡踉跄上爬然后下滑
+    /// 爬不了的斜坡踉跄上爬然后下滑,只能跳上去
     /// </summary>
     public virtual void SlopeClimb(){
         //碰撞体里有slope而且大于limit角度时转到爬坡状态
-        if (isGrounded && SlopeAngle().degAngle > cc.slopeLimit) {
+        if (IsOnSlope() && SlopeAngle().degAngle > cc.slopeLimit) {
             states.Change<SlopeClimbPlayerState>();
         }
     }
     public virtual void Fall(){
         //&& !IsOnSlope()
-        if(!isGrounded ) states.Change<FallPlayerState>();
+        if(!isGrounded && !IsOnSlope() ) states.Change<FallPlayerState>();
     }
     /// <summary>
     /// 跑步判定

@@ -13,21 +13,22 @@ public class JumpLandPlayerState : PlayerState {
             else if (player.horizontalVelocity.magnitude >= 2.0f){
                 player.states.Change<RunPlayerState>();
             }
-            else if (player.horizontalVelocity.sqrMagnitude == 0) {
+            //Steep Slope不可停留
+            else if (player.SlopeAngle().degAngle<player.cc.slopeLimit && player.horizontalVelocity.sqrMagnitude == 0) {
                 player.states.Change<IdlePlayerState>();
             }
         });           
     }
 
     protected override void OnExit(Player player){
-        
+        player.OnJumpLandFinish(null);//清空回调
     }
 
     protected override void OnStep(Player player){
         player.Gravity();
         player.SnapToGround();
         player.Decelerate();
-        player.SlopeClimb();
+        player.SlopeClimb();//如果是空会报空引用
         
     }
 

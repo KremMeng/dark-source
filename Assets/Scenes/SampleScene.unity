@@ -11982,7 +11982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8263985876221627024, guid: 5fd7c5f8c79554f4cbe4b153aa4ed314, type: 3}
       propertyPath: states.Array.size
-      value: 13
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 8263985876221627024, guid: 5fd7c5f8c79554f4cbe4b153aa4ed314, type: 3}
       propertyPath: states.Array.data[8]
@@ -12006,7 +12006,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8263985876221627024, guid: 5fd7c5f8c79554f4cbe4b153aa4ed314, type: 3}
       propertyPath: states.Array.data[13]
-      value: PlayerCombo3
+      value: SlopeClimbPlayerState
       objectReference: {fileID: 0}
     - target: {fileID: 8263985876221627024, guid: 5fd7c5f8c79554f4cbe4b153aa4ed314, type: 3}
       propertyPath: states.Array.data[14]

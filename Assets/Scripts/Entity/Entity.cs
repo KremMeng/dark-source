@@ -1,4 +1,5 @@
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 
 public abstract class EntityBase : MonoBehaviour {
@@ -38,8 +39,10 @@ public abstract class EntityBase : MonoBehaviour {
     /// </summary>
     public virtual bool IsOnSlope(){
         RaycastHit hit;
-        if (Physics.Raycast(transform.position, Vector3.down, out hit)) {
+        var castRid = cc.height*0.5f+m_groundOffset;
+        if (SphereCast(Vector3.down,castRid, out hit)) {
             if (hit.normal != Vector3.up) {
+                Debug.Log("在斜坡上");
                 return true;
             }
         }
@@ -51,22 +54,23 @@ public abstract class EntityBase : MonoBehaviour {
     /// </summary>
     /// <returns></returns>
     public virtual SlopeHit SlopeAngle(){
-        var castRid = cc.height * 0.5f;
+        var castRid = cc.height*0.5f+m_groundOffset;
         RaycastHit hit;
-        if (IsOnSlope() && Physics.Raycast(transform.position, Vector3.down, out hit)) {
-            SlopeHit slopeHit = new SlopeHit();
+        SlopeHit slopeHit = new SlopeHit();
+        if (IsOnSlope() && SphereCast(Vector3.down,castRid,out hit)) {
             var normal = hit.normal.normalized;
             var up = transform.up.normalized;
             var cosAngle = Mathf.Clamp(Vector3.Dot(normal, up),-1f,1f);
             var radAngle = Mathf.Acos(cosAngle);
             var dir1 = Vector3.Cross(hit.normal, Vector3.up);//横向向量
-            var dir2 = Vector3.Cross(dir1, hit.normal).normalized;//沿着斜坡向下向量
+            var dir2 = Vector3.Cross(hit.normal,dir1).normalized;//沿着斜坡向下向量
             
             slopeHit.degAngle = radAngle * Mathf.Rad2Deg;
             slopeHit.slideDirection = dir2;
             return slopeHit;
         }
-        return null;
+        slopeHit.degAngle = 0;
+        return slopeHit;
     }
     
     /// <summary>
